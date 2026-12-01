@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="DalilX — виртуальная учебная платформа криминалистики">
+
+    <title>DalilX — Криминалистический симулятор</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/language.js" defer></script>
+    <script src="js/scenarios.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="topbar">
+            <div class="logo">
+                <span class="logo-symbol">D</span>
+                <span>DalilX</span>
+            </div>
+
+            <div class="header-controls">
+                <select id="languageSwitcher" aria-label="Выбор языка">
+                    <option value="ru">Русский</option>
+                    <option value="uz">O‘zbekcha</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="main-layout">
+
+            <aside class="sidebar">
+                <div class="sidebar-heading" data-i18n="workspace">
+                    РАБОЧАЯ ОБЛАСТЬ
+                </div>
+
+                <nav class="navigation">
+                    <button class="nav-item active" data-page="dashboard">
+                        <span>▦</span>
+                        <span data-i18n="dashboard">Главная</span>
+                    </button>
+
+                    <button class="nav-item" data-page="simulator">
+                        <span>⌕</span>
+                        <span data-i18n="simulator">Симулятор</span>
+                    </button>
+
+                    <button class="nav-item" data-page="evidence">
+                        <span>◈</span>
+                        <span data-i18n="evidence">Доказательства</span>
+                    </button>
+
+                    <button class="nav-item" data-page="journal">
+                        <span>▤</span>
+                        <span data-i18n="journal">Журнал осмотра</span>
+                    </button>
+
+                    <button class="nav-item" data-page="teacher">
+                        <span>♙</span>
+                        <span data-i18n="teacher">Преподаватель</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <span class="status-indicator"></span>
+                    <span data-i18n="systemReady">Система готова</span>
+                </div>
+            </aside>
+
+            <main class="content">
+
+                <section id="dashboard" class="page active">
+                    <div class="welcome-section">
+                        <div>
+                            <p class="eyebrow" data-i18n="platform">
+                                УЧЕБНАЯ ПЛАТФОРМА
+                            </p>
+
+                            <h1 data-i18n="welcome">
+                                Добро пожаловать в DalilX
+                            </h1>
+
+                            <p data-i18n="welcomeDescription">
+                                Виртуальная среда для обучения криминалистическому осмотру.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="section-heading">
+                        <h2 data-i18n="modules">Основные модули</h2>
+                    </div>
+
+                    <div class="module-grid">
+
+                        <article class="module-card">
+                            <div class="module-icon">⌕</div>
+                            <h3 data-i18n="simulator">Симулятор</h3>
+                            <p data-i18n="simulatorDescription">
+                                Осмотр виртуального места происшествия.
+                            </p>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-icon">◈</div>
+                            <h3 data-i18n="evidence">Доказательства</h3>
+                            <p data-i18n="evidenceDescription">
+                                Поиск и фиксация вещественных доказательств.
+                            </p>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-icon">▤</div>
+                            <h3 data-i18n="journal">Журнал осмотра</h3>
+                            <p data-i18n="journalDescription">
+                                Документирование результатов осмотра.
+                            </p>
+                        </article>
+
+                        <article class="module-card">
+                            <div class="module-icon">♙</div>
+                            <h3 data-i18n="teacher">Преподаватель</h3>
+                            <p data-i18n="teacherDescription">
+                                Контроль учебных результатов.
+                            </p>
+                        </article>
+
+                    </div>
+
+                    <div class="system-information">
+                        <h2 data-i18n="about">О платформе</h2>
+                        <p data-i18n="aboutDescription">
+                            DalilX — интерактивная учебная платформа,
+                            предназначенная для практического освоения
+                            методов криминалистического осмотра.
+                        </p>
+                    </div>
+
+                </section>
+
+                
+<section id="simulator" class="page">
+
+    <div class="page-header">
+        <div>
+            <p class="eyebrow" data-i18n="trainingCases">
+                УЧЕБНЫЕ МАТЕРИАЛЫ
+            </p>
+
+            <h1 data-i18n="caseSelection">
+                Выбор учебного дела
+            </h1>
+
+            <p class="page-description" data-i18n="caseSelectionDescription">
+                Выберите учебное дело для проведения криминалистического осмотра.
+            </p>
+        </div>
+    </div>
+
+    <div class="scenario-toolbar">
+        <div>
+            <span class="scenario-count" id="scenarioCount">3</span>
+            <span data-i18n="availableCases">доступных учебных дела</span>
+        </div>
+    </div>
+
+    <div class="scenario-grid" id="scenarioList">
+        <!-- Карточки учебных дел появятся здесь -->
+    </div>
+
+</section>
+
+
+<section id="case-details" class="page">
+
+    <button class="back-button" id="backToCases">
+        ← <span data-i18n="backToCases">Назад к учебным делам</span>
+    </button>
+
+    <div id="caseDetailsContent">
+
+        <div class="case-header">
+            <div>
+                <p class="eyebrow">DALILX / CASE FILE</p>
+                <span id="detailCaseId">DX-001</span>
+                <h1 id="detailCaseTitle">Название учебного дела</h1>
+                <p id="detailCaseCategory"></p>
+            </div>
+
+            <div class="case-status">
+                <span data-i18n="caseStatus">СТАТУС ДЕЛА</span>
+                <strong data-i18n="caseNotStarted">Не начато</strong>
+            </div>
+        </div>
+
+        <div class="case-info-grid">
+
+            <article class="case-info-card">
+                <span data-i18n="incidentLocation">Место происшествия</span>
+                <h3 id="detailCaseLocation">—</h3>
+            </article>
+
+            <article class="case-info-card">
+                <span data-i18n="difficulty">Сложность</span>
+                <h3 id="detailCaseDifficulty">—</h3>
+            </article>
+
+            <article class="case-info-card">
+                <span data-i18n="evidenceTypes">Виды доказательств</span>
+                <h3 id="detailEvidenceCount">—</h3>
+            </article>
+
+        </div>
+
+        <article class="case-description-card">
+            <h2 data-i18n="incidentCircumstances">
+                Обстоятельства происшествия
+            </h2>
+
+            <p id="detailCaseDescription"></p>
+        </article>
+
+        <article class="case-description-card">
+            <h2 data-i18n="traineeTasks">Задачи курсанта</h2>
+
+            <ul id="detailCaseTasks">
+                <li data-i18n="taskOne">Изучить обстоятельства происшествия.</li>
+                <li data-i18n="taskTwo">Провести осмотр места происшествия.</li>
+                <li data-i18n="taskThree">Обнаружить и зафиксировать следы.</li>
+                <li data-i18n="taskFour">Документировать результаты осмотра.</li>
+            </ul>
+        </article>
+
+        <div class="case-actions">
+
+            <button class="back-button" id="cancelCase">
+                <span data-i18n="chooseAnother">Выбрать другое дело</span>
+            </button>
+
+            <button class="scenario-select-button" id="startInspection">
+                <span data-i18n="startInspection">Начать осмотр</span> →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="inspection" class="page">
+
+    <div class="page-header">
+        <p class="eyebrow">DALILX / FORENSIC INSPECTION</p>
+
+        <h1 data-i18n="inspectionTitle">
+            Осмотр места происшествия
+        </h1>
+
+        <p class="page-description" id="inspectionCaseName">
+            Учебное дело не выбрано
+        </p>
+    </div>
+
+    <div class="inspection-workspace">
+
+        <div class="inspection-scene" id="inspectionScene">
+
+            <div class="scene-placeholder">
+                <div class="scene-placeholder-icon">⌖</div>
+                <h2>Виртуальное место происшествия</h2>
+                <p>Сцена осмотра будет загружена здесь</p>
+            </div>
+
+        </div>
+
+        <aside class="inspection-sidebar">
+
+            <h2>Панель осмотра</h2>
+
+<div class="evidence-details" id="evidenceDetails">
+    <h3>Карточка объекта</h3>
+    <p id="evidenceDetailsPlaceholder">
+        Выберите объект в виртуальной комнате.
+    </p>
+
+    <div id="evidenceInfo" hidden>
+        <p>Номер объекта: <strong id="selectedEvidenceId">—</strong></p>
+        <h4 id="selectedEvidenceName">—</h4>
+        <p id="selectedEvidenceDescription">
+            Требуется провести осмотр объекта.
+        </p>
+        <p>Статус: <strong id="selectedEvidenceStatus">Не зафиксирован</strong></p>
+
+        <button id="recordEvidence" type="button">
+            Зафиксировать доказательство
+        </button>
+        <button id="takeEvidencePhoto" type="button">
+    📷 Сфотографировать объект
+</button>
+
+<div id="evidencePhotos"></div>
+    </div>
+</div>
+
+            <div class="inspection-progress">
+                <span>Ход осмотра</span>
+                <strong id="inspectionProgress">0%</strong>
+            </div>
+
+            <div class="inspection-actions">
+                <button id="showEvidence" type="button">
+                    Обнаруженные доказательства
+                </button>
+
+                <button id="finishInspection" type="button">
+                    Завершить осмотр
+                </button>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<section id="evidence" class="page">
+                    <h1 data-i18n="evidence">Доказательства</h1>
+                    <p data-i18n="moduleInDevelopment">Модуль находится в разработке.</p>
+                </section>
+
+                <section id="journal" class="page">
+                    <h1 data-i18n="journal">Журнал осмотра</h1>
+                    <p data-i18n="moduleInDevelopment">Модуль находится в разработке.</p>
+                </section>
+
+                <section id="teacher" class="page">
+                    <h1 data-i18n="teacher">Преподаватель</h1>
+                    <p data-i18n="moduleInDevelopment">Модуль находится в разработке.</p>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+<script type="module" src="js/scene3d.js"></script>
+
+</body>
+</html>

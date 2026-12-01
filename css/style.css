@@ -1,0 +1,1039 @@
+
+/* =====================================
+   DalilX — Main Interface
+   ===================================== */
+
+:root {
+    --bg-main: #0b1018;
+    --bg-sidebar: #101722;
+    --bg-card: #151f2c;
+    --bg-card-hover: #1b2939;
+
+    --border: #263548;
+
+    --text-main: #e8edf5;
+    --text-secondary: #91a0b5;
+    --text-muted: #65758b;
+
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+
+    --success: #22c55e;
+
+    --radius: 12px;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+button,
+select {
+    font: inherit;
+}
+
+/* MAIN CONTAINER */
+
+.app-container {
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.topbar {
+    height: 68px;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #101722;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo-symbol {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--accent);
+    color: white;
+
+    border-radius: 9px;
+    font-weight: 800;
+}
+
+.header-controls select {
+    padding: 9px 14px;
+
+    background: var(--bg-card);
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+.header-controls select:hover {
+    border-color: var(--accent);
+}
+
+/* MAIN LAYOUT */
+
+.main-layout {
+    display: flex;
+    min-height: calc(100vh - 68px);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px 15px;
+
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-heading {
+    padding: 0 12px;
+    margin-bottom: 20px;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-item {
+    width: 100%;
+    padding: 13px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.nav-item span:first-child {
+    width: 20px;
+    font-size: 19px;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    background: rgba(59, 130, 246, 0.13);
+    color: #75aaff;
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 15px 12px 0;
+
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+
+    background: var(--success);
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+/* CONTENT */
+
+.content {
+    flex: 1;
+    min-width: 0;
+
+    padding: 35px 40px;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* WELCOME */
+
+.welcome-section {
+    min-height: 190px;
+    padding: 35px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(26, 57, 95, 0.75),
+            rgba(19, 30, 46, 0.95)
+        );
+
+    border: 1px solid #29415f;
+    border-radius: var(--radius);
+}
+
+.eyebrow {
+    margin-bottom: 13px;
+
+    color: #76aaff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+    margin-bottom: 12px;
+
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 700;
+}
+
+.welcome-section p:last-child {
+    color: #aabbd0;
+    line-height: 1.6;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin: 32px 0 18px;
+}
+
+.section-heading h2,
+.system-information h2 {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* MODULE CARDS */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.module-card {
+    min-height: 175px;
+    padding: 23px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: 0.2s ease;
+}
+
+.module-card:hover {
+    background: var(--bg-card-hover);
+    border-color: #3a587c;
+    transform: translateY(-3px);
+}
+
+.module-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(59, 130, 246, 0.13);
+    color: #76aaff;
+
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.module-card h3 {
+    margin-bottom: 9px;
+    font-size: 16px;
+}
+
+.module-card p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ABOUT */
+
+.system-information {
+    margin-top: 25px;
+    padding: 24px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.system-information h2 {
+    margin-bottom: 12px;
+}
+
+.system-information p {
+    max-width: 850px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+/* MODULE PAGES */
+
+.page > h1 {
+    margin-bottom: 14px;
+    font-size: 27px;
+}
+
+.page > p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 205px;
+    }
+
+    .content {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .main-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar-heading,
+    .sidebar-footer {
+        display: none;
+    }
+
+    .navigation {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .nav-item {
+        width: auto;
+        flex-shrink: 0;
+        padding: 11px;
+    }
+
+    .content {
+        padding: 20px 15px;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 24px;
+    }
+}
+
+/* =====================================
+   DalilX — Scenario Selection
+   ===================================== */
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-description {
+    margin-top: 10px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.scenario-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.scenario-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    margin-right: 7px;
+    padding: 0 8px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #76aaff;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.scenario-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 370px;
+    padding: 25px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    transition: 0.25s ease;
+}
+
+.scenario-card:hover {
+    background: var(--bg-card-hover);
+    border-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+.scenario-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.scenario-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+
+    background: rgba(59, 130, 246, 0.15);
+    color: #76aaff;
+
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.scenario-id {
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.scenario-category {
+    margin-bottom: 10px;
+    color: #76aaff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scenario-card h2 {
+    margin-bottom: 12px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.scenario-description {
+    margin-bottom: 22px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.scenario-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: auto;
+    padding: 17px 0;
+    border-top: 1px solid var(--border);
+}
+
+.scenario-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.scenario-details span {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.scenario-details strong {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scenario-select-button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 16px;
+
+    background: var(--accent);
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.scenario-select-button:hover {
+    background: var(--accent-hover);
+}
+
+.scenario-select-button:active {
+    transform: scale(0.98);
+}
+
+/* Адаптация под мобильные устройства */
+
+@media (max-width: 950px) {
+    .scenario-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   DalilX — Case Details
+   ===================================== */
+
+#case-details {
+    width: 100%;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    margin-bottom: 25px;
+
+    color: var(--text-secondary);
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    color: #fff;
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.12);
+}
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 30px;
+    margin-bottom: 22px;
+
+    background: linear-gradient(120deg, #172d49, #142033);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.case-header h1 {
+    margin: 12px 0;
+    font-size: 27px;
+}
+
+.case-header #detailCaseId {
+    color: #80b3ff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.case-header #detailCaseCategory {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.case-status {
+    min-width: 150px;
+    padding: 17px;
+    background: rgba(10, 18, 30, 0.5);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.case-status span,
+.case-status strong {
+    display: block;
+}
+
+.case-status span {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-bottom: 8px;
+}
+
+.case-status strong {
+    color: #f0b84b;
+    font-size: 13px;
+}
+
+.case-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.case-info-card,
+.case-description-card {
+    padding: 23px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.case-info-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.case-info-card h3 {
+    font-size: 16px;
+}
+
+.case-description-card {
+    margin-bottom: 20px;
+}
+
+.case-description-card h2 {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.case-description-card p,
+.case-description-card li {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.case-description-card ul {
+    padding-left: 22px;
+}
+
+.case-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.case-actions button {
+    min-width: 190px;
+}
+
+@media (max-width: 800px) {
+    .case-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .case-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* ===================================
+   DALILX — INSPECTION WORKSPACE
+=================================== */
+
+.inspection-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 20px;
+    margin-top: 25px;
+    align-items: start;
+}
+
+.inspection-scene {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, #263b52 0%, #142235 65%, #101a29 100%);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.scene-placeholder {
+    min-height: 560px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.scene-placeholder-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+
+    font-size: 35px;
+    color: #60a5fa;
+
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+.scene-placeholder h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.scene-placeholder p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.inspection-sidebar {
+    padding: 22px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.inspection-sidebar h2 {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.inspection-progress {
+    padding: 17px;
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.inspection-progress span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.inspection-progress strong {
+    font-size: 24px;
+    color: #60a5fa;
+}
+
+.inspection-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inspection-actions button {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px;
+
+    color: white;
+    background: #2563eb;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.inspection-actions button:hover {
+    background: #3b82f6;
+}
+
+@media (max-width: 900px) {
+    .inspection-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .inspection-scene,
+    .scene-placeholder {
+        min-height: 400px;
+    }
+}
+
+/* =================================
+   DALILX — КАРТОЧКА ДОКАЗАТЕЛЬСТВА
+================================= */
+
+.evidence-details {
+    margin: 20px 0;
+    padding: 18px;
+    background: #1b2a40;
+    border: 1px solid #30445f;
+    border-radius: 12px;
+    color: #e8eef8;
+}
+
+.evidence-details h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+#evidenceDetailsPlaceholder {
+    color: #94a8c2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#evidenceInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#evidenceInfo[hidden] {
+    display: none !important;
+}
+
+#evidenceDetailsPlaceholder[hidden] {
+    display: none !important;
+}
+
+#evidenceInfo p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #aebed2;
+}
+
+#selectedEvidenceId {
+    color: #62a0ff;
+    font-size: 16px;
+}
+
+#selectedEvidenceName {
+    margin: 0;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#selectedEvidenceDescription {
+    padding: 12px;
+    background: #142237;
+    border-left: 3px solid #367cf6;
+    border-radius: 5px;
+    color: #b8c8dc;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#selectedEvidenceStatus {
+    color: #ffbd59;
+    font-weight: 700;
+}
+
+#recordEvidence {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2865e8;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#recordEvidence:hover {
+    background: #3979ff;
+    transform: translateY(-1px);
+}
+
+#recordEvidence:active {
+    transform: scale(0.98);
+}
+/* ФОТОГРАФИИ ДОКАЗАТЕЛЬСТВ DALILX */
+
+#evidencePhotos {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden;
+}
+
+.evidence-photo-item {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #101d30;
+    border: 1px solid #30445f;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.evidence-photo-item img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.evidence-photo-item p {
+    margin: 10px 0;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.evidence-photo-item a {
+    display: inline-block;
+    color: #65a5ff;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.evidence-photo-item a:hover {
+    text-decoration: underline;
+}
+
+#takeEvidencePhoto {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background: #1677e8;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#takeEvidencePhoto:hover {
+    background: #0863cb;
+}
